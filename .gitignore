@@ -46,3 +46,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
+
+# Generated demo site (built in CI)
+site/

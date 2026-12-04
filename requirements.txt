@@ -1,7 +1,5 @@
-# Runtime dependencies
-# (Current source modules use Python standard library only.)
-
-# Test dependencies
-
-pytest>=8.0,<9.0
+# Runtime: the agent uses the standard library; scenario files need PyYAML.
 PyYAML>=6.0,<7.0
+
+# Tests
+pytest>=8.0,<9.0

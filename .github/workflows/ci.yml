@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests (live free5GC integration test is skipped without RUN_FREE5GC_INTEGRATION=1)
+        run: python -m pytest -q
+      - name: Simulated control loop, every fault
+        working-directory: src
+        run: |
+          for f in F1 F2 F3 F4 F5; do
+            AI5G_MODE=TEST AI5G_TEST_FAULT=$f python -m agent.main
+          done
+      - name: Build results page
+        run: python scripts/build_demo_site.py --out site

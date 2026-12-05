@@ -471,3 +471,13 @@ if __name__ == "__main__":
 
         output = run_phase7_demo(fault_id=test_fault, seed=test_seed)
         print(json.dumps(output, indent=2))
+    else:
+        import sys
+
+        print(
+            f"AI5G_MODE={runtime_mode} has no command-line runner. Use AI5G_MODE=TEST for the "
+            "simulated control loop, or drive Free5GCCollector and run_agent_loop from Python "
+            "against a live free5GC (see README).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
